@@ -1,0 +1,28 @@
+<!-- pages/login/login.wxml -->
+<view class="login-page">
+  <view class="login-top">
+    <view class="login-icon">🌿</view>
+    <view class="login-title">我的国度</view>
+    <view class="login-sub">2026–2030 · 把自己当国家来经营</view>
+  </view>
+
+  <view class="login-card">
+    <view class="login-desc">你好，请输入一个昵称\n数据将安全存储在云端</view>
+    <input
+      class="input login-input"
+      placeholder="给自己起个名字..."
+      value="{{nickname}}"
+      bindinput="onNicknameInput"
+      maxlength="10"
+    />
+    <button
+      class="btn btn-pri btn-full login-btn"
+      loading="{{loading}}"
+      bindtap="onLogin"
+    >
+      进入我的国度 🌱
+    </button>
+  </view>
+
+  <view class="login-footer">数据仅属于你，永久安全保存</view>
+</view>

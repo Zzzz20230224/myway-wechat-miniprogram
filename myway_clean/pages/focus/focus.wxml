@@ -1,0 +1,107 @@
+<view class="container">
+
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="greeting">{{greeting}}，{{nickname}} {{phaseEmoji}}</view>
+    <view class="date-text">{{today}}</view>
+  </view>
+
+  <!-- 生理周期看板 -->
+  <view class="card phase-card" wx:if="{{phase}}" style="border-left:6rpx solid {{phase.color}}">
+    <view class="phase-row">
+      <view class="phase-icon-box" style="background:{{phase.colorLight}}">{{phase.icon}}</view>
+      <view class="phase-info">
+        <view class="phase-name" style="color:{{phase.color}}">{{phase.name}} · 第{{phase.dayInCycle}}天</view>
+        <view class="phase-sub">能量系数 {{phase.coeff}} · {{phase.energy}}</view>
+      </view>
+      <view class="phase-badge" style="background:{{phase.colorLight}};color:{{phase.color}}">{{phase.task}}</view>
+    </view>
+    <view class="phase-tip" style="background:{{phase.colorLight}};border-color:{{phase.color}}30">
+      💡 {{phase.tips}}
+    </view>
+    <view class="week-bar" wx:if="{{weekPhases.length}}">
+      <view wx:for="{{weekPhases}}" wx:key="index"
+        class="week-seg {{item.isToday ? 'today-seg' : ''}}"
+        style="background:{{item.color}};opacity:{{item.isToday ? 1 : 0.4}}">
+        <view class="seg-d">{{item.weekday}}</view>
+        <view class="seg-i">{{item.phase.icon}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未设置周期 -->
+  <view class="card no-phase" wx:else bindtap="goToCycle">
+    <text>🌙 点此设置生理周期，启动能量引擎</text>
+    <text class="arrow">›</text>
+  </view>
+
+  <!-- 今日清单 -->
+  <view class="card">
+    <view class="row-between">
+      <view class="card-title">今日清单</view>
+      <view class="stats-text" wx:if="{{tasks.length}}">{{doneCount}}/{{tasks.length}} 完成</view>
+    </view>
+    <view class="prog-bar" wx:if="{{tasks.length}}">
+      <view class="prog-fill" style="width:{{taskProgress}}%"></view>
+    </view>
+
+    <view wx:for="{{tasks}}" wx:key="id" class="task-row">
+      <view class="check {{item.done ? 'checked' : ''}}" data-id="{{item.id}}" data-done="{{item.done}}" bindtap="onToggle">
+        <text wx:if="{{item.done}}">✓</text>
+      </view>
+      <view class="task-body">
+        <view class="task-txt {{item.done ? 'done' : ''}}">{{item.text}}</view>
+        <view class="block-tag" wx:if="{{item.block_reason}}">⚠ {{item.block_reason}}</view>
+      </view>
+      <view class="del-btn" data-id="{{item.id}}" bindtap="onDelTask">✕</view>
+    </view>
+
+    <view class="empty-hint" wx:if="{{!tasks.length}}">🌱 今天还没有任务，写下第一件事吧</view>
+
+    <view class="add-row">
+      <textarea class="add-input" placeholder="添加一件事……" value="{{newTask}}" bindinput="onTaskInput" auto-height maxlength="100"/>
+      <view class="add-circle" bindtap="onAddTask">+</view>
+    </view>
+  </view>
+
+  <!-- 深度日志 -->
+  <view class="card">
+    <view class="card-title" style="margin-bottom:24rpx">深度日志</view>
+
+    <view class="form-item">
+      <view class="label">今日心情</view>
+      <view class="mood-row">
+        <view wx:for="{{moods}}" wx:key="val"
+          class="mood-btn {{mood === item.val ? 'mood-sel' : ''}}"
+          data-val="{{item.val}}" bindtap="onMoodTap">{{item.emoji}}</view>
+      </view>
+      <view class="mood-bar" wx:if="{{mood > 0}}">
+        <view class="mood-fill" style="width:{{mood*20}}%;background:{{moodColor}}"></view>
+      </view>
+    </view>
+
+    <view class="form-item" wx:if="{{blockedTasks.length}}">
+      <view class="label">卡点标注</view>
+      <view class="blocked-wrap">
+        <view wx:for="{{blockedTasks}}" wx:key="id" class="blocked-item">
+          <view class="blocked-name">{{item.text}}</view>
+          <view class="reasons-row">
+            <view wx:for="{{blockReasons}}" wx:key="val" wx:for-item="r"
+              class="reason {{item.block_reason === r.val ? 'reason-on' : ''}}"
+              data-taskid="{{item.id}}" data-reason="{{r.val}}" bindtap="onSetBlock">
+              {{r.label}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">今日感悟</view>
+      <textarea class="input-area" placeholder="写下今天的观察、感受……" value="{{note}}" bindinput="onNoteInput" auto-height/>
+    </view>
+
+    <button class="btn-pri" bindtap="onSaveLog">保存日志 ✓</button>
+  </view>
+
+</view>

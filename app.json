@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/focus/focus",
+    "pages/northstar/northstar",
+    "pages/review/review",
+    "pages/blueprint/blueprint",
+    "pages/cycle/cycle"
+  ],
+  "tabBar": {
+    "color": "#b0987a",
+    "selectedColor": "#5a8a5a",
+    "backgroundColor": "#fdfaf5",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/focus/focus", "text": "今日", "iconPath": "images/tab_today.png", "selectedIconPath": "images/tab_today_on.png" },
+      { "pagePath": "pages/northstar/northstar", "text": "目标", "iconPath": "images/tab_log.png", "selectedIconPath": "images/tab_log_on.png" },
+      { "pagePath": "pages/review/review", "text": "复盘", "iconPath": "images/tab_review.png", "selectedIconPath": "images/tab_review_on.png" },
+      { "pagePath": "pages/blueprint/blueprint", "text": "蓝图", "iconPath": "images/tab_five.png", "selectedIconPath": "images/tab_five_on.png" }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fdfaf5",
+    "navigationBarTitleText": "My Way",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f4ef"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

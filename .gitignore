@@ -1,0 +1,45 @@
+# 微信小程序开发工具生成的文件
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# 依赖包
+node_modules/
+
+# 构建产物
+dist/
+build/
+
+# 本地配置文件
+*.local
+*.private
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+temp/
+tmp/
+
+# 编辑器相关
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 操作系统相关
+Thumbs.db
+.DS_Store
+
+# 微信开发者工具生成的文件
+project.config.json
+project.private.config.json
+
+# 数据库文件
+*.sql

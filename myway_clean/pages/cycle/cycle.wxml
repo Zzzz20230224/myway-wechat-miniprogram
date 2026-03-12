@@ -1,0 +1,52 @@
+<!-- pages/cycle/cycle.wxml -->
+<view class="container">
+
+  <!-- 当前阶段 -->
+  <view class="card current-card" wx:if="{{phase}}" style="border-color:{{phase.color}}40;background:{{phase.colorLight}}">
+    <view class="cur-top">
+      <view class="cur-icon">{{phase.icon}}</view>
+      <view class="cur-info">
+        <view class="cur-name" style="color:{{phase.color}}">{{phase.name}} · 第{{phase.dayInCycle}}天</view>
+        <view class="cur-energy">能量 {{phase.energy}} · 系数 {{phase.coeff}}</view>
+      </view>
+    </view>
+    <view class="cur-guide">{{phase.guide}}</view>
+    <view class="cur-task" style="color:{{phase.color}}">{{phase.task}}</view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="card">
+    <view class="card-title">🌙 周期校准</view>
+    <view class="form-item">
+      <view class="input-label">上次月经第一天</view>
+      <picker mode="date" value="{{cycleStart}}" bindchange="onStartChange">
+        <view class="input picker-input">
+          {{cycleStart || '点击选择日期'}}
+        </view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <view class="input-label">周期天数（默认28天）</view>
+      <input class="input" type="number" value="{{cycleLength}}" bindinput="onLengthInput" placeholder="28"/>
+    </view>
+    <button class="btn btn-bloom btn-full" bindtap="onSave">校准系统 🌙</button>
+  </view>
+
+  <!-- 四阶段说明 -->
+  <view class="card phase-card {{phase && phase.key === item.key ? 'active-phase' : ''}}" wx:for="{{phases}}" wx:key="key" style="{{phase && phase.key === item.key ? 'border-color:'+item.color+';' : ''}}">
+    <view class="phase-head">
+      <view class="phase-icon-big">{{item.icon}}</view>
+      <view class="phase-info">
+        <view class="phase-name" style="color:{{item.color}}">
+          {{item.name}}
+          <view class="now-badge" wx:if="{{phase && phase.key === item.key}}" style="background:{{item.color}}">NOW</view>
+        </view>
+        <view class="phase-days">第{{item.days[0]}}~{{item.days[1]}}天 · 能量{{item.energy}} · 系数{{item.coeff}}</view>
+      </view>
+    </view>
+    <view class="phase-guide">{{item.guide}}</view>
+    <view class="phase-tips" style="color:{{item.color}}">💡 {{item.tips}}</view>
+    <view class="phase-task" style="background:{{item.colorLight}};color:{{item.color}}">{{item.task}}</view>
+  </view>
+
+</view>

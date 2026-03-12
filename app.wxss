@@ -1,0 +1,190 @@
+/* app.wxss */
+page {
+  background: #f7f4ef;
+  font-family: -apple-system, 'PingFang SC', sans-serif;
+  color: #2d2416;
+  font-size: 28rpx;
+}
+
+/* ── 通用容器 ── */
+.container { padding: 24rpx; min-height: 100vh; background: #f7f4ef; }
+.card {
+  background: #fdfaf5;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(100,80,50,0.07);
+}
+.card-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2d2416;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+.card-title::before {
+  content: '';
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #7aaa7a;
+  margin-right: 12rpx;
+}
+
+/* ── 按钮 ── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  padding: 22rpx 40rpx;
+  border: none;
+  line-height: 1;
+}
+.btn::after { border: none; }
+.btn-pri { background: #7aaa7a; color: white; }
+.btn-ghost { background: transparent; color: #7a6550; border: 1rpx solid #d4c4aa; }
+.btn-bloom { background: #e8a0b0; color: white; }
+.btn-sm { padding: 14rpx 24rpx; font-size: 24rpx; border-radius: 10rpx; }
+.btn-full { width: 100%; margin-top: 24rpx; }
+
+/* ── 输入框 ── */
+.input, .textarea {
+  background: #f0ebe2;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #2d2416;
+  width: 100%;
+  box-sizing: border-box;
+}
+.input-label {
+  font-size: 22rpx;
+  color: #b0987a;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  margin-bottom: 10rpx;
+}
+.form-item { margin-bottom: 24rpx; }
+.textarea { min-height: 120rpx; line-height: 1.8; }
+
+/* ── 进度条 ── */
+.prog-bar {
+  height: 6rpx;
+  background: #e8ddd0;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin: 12rpx 0;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7aaa7a, #70c0a8);
+  border-radius: 6rpx;
+  transition: width 0.5s;
+}
+
+/* ── 标签 ── */
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+}
+.tag-sage { background: #e8f3e8; color: #5a8a5a; }
+.tag-bloom { background: #fdf0f3; color: #d4708a; }
+.tag-sun { background: #fdf5e0; color: #9a7a20; }
+.tag-sky { background: #eef5fa; color: #5080a0; }
+
+/* ── 空状态 ── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  color: #b0987a;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; opacity: 0.6; }
+.empty-text { font-size: 26rpx; line-height: 1.8; text-align: center; }
+
+/* ── 分割线 ── */
+.divider { height: 1rpx; background: #e8ddd0; margin: 24rpx 0; }
+
+/* ── 导航栏标题色 ── */
+.nav-title { font-size: 32rpx; font-weight: 600; color: #2d2416; }
+
+/* ── 心情选择器 ── */
+.mood-row { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.mood-opt {
+  width: 80rpx; height: 80rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44rpx;
+  border-radius: 16rpx;
+  border: 4rpx solid transparent;
+  background: #f0ebe2;
+}
+.mood-opt.sel { border-color: #e8a0b0; background: #fdf0f3; }
+
+/* ── 状态选择 ── */
+.status-row { display: flex; gap: 16rpx; flex-wrap: wrap; }
+.status-opt {
+  padding: 16rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  border: 1rpx solid #d4c4aa;
+  background: #f0ebe2;
+  color: #7a6550;
+}
+.status-opt.s-done { background: #e8f3e8; border-color: #7aaa7a; color: #5a8a5a; }
+.status-opt.s-escape { background: #fdf5e0; border-color: #e8c060; color: #9a7a20; }
+.status-opt.s-rest { background: #f0edf8; border-color: #a090c8; color: #7060a8; }
+
+/* ── 任务项 ── */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #e8ddd0;
+}
+.task-item:last-child { border-bottom: none; }
+.task-check {
+  width: 36rpx; height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #d4c4aa;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.task-check.done { background: #7aaa7a; border-color: #7aaa7a; }
+.task-check-icon { color: white; font-size: 20rpx; }
+.task-text { font-size: 28rpx; color: #2d2416; line-height: 1.6; flex: 1; }
+.task-text.done { text-decoration: line-through; color: #b0987a; }
+
+/* ── 赢家卡片 ── */
+.win-card {
+  background: linear-gradient(135deg, #e8f3e8, #f0f9f0);
+  border: 1rpx solid rgba(122,170,122,0.3);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+.win-title { font-size: 36rpx; color: #5a8a5a; font-weight: 600; margin-bottom: 8rpx; }
+.win-sub { font-size: 24rpx; color: #7a6550; margin-bottom: 24rpx; }
+.win-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 16rpx;
+  background: white;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+.win-item-icon { font-size: 32rpx; flex-shrink: 0; }
+.win-item-text { font-size: 26rpx; color: #2d2416; line-height: 1.6; flex: 1; }
+.win-item-text strong { color: #5a8a5a; }
+
+/* ── 能量滑块 ── */
+slider { margin: 16rpx 0; }

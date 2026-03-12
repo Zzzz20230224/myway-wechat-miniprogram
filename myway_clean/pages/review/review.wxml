@@ -1,0 +1,149 @@
+<view class="container">
+  <view class="page-title">🌿 智能复盘</view>
+
+  <!-- 周/月切换 -->
+  <view class="tabs">
+    <view class="tab {{mode==='week'?'active':''}}" bindtap="onWeek">周复盘</view>
+    <view class="tab {{mode==='month'?'active':''}}" bindtap="onMonth">月复盘</view>
+  </view>
+
+  <!-- ── 周复盘 ── -->
+  <block wx:if="{{mode==='week'}}">
+    <view class="nav-row">
+      <view class="nav-btn" bindtap="onPrevWeek">‹</view>
+      <view class="nav-lbl">{{weekLabel}}</view>
+      <view class="nav-btn" bindtap="onNextWeek">›</view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="card">
+      <view class="stats-grid">
+        <view class="stat-box">
+          <view class="stat-num">{{ws.totalTasks}}</view>
+          <view class="stat-lbl">任务总数</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num green">{{ws.doneTasks}}</view>
+          <view class="stat-lbl">已完成</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num" style="color:{{ws.doneRate>=70?'#5a8a5a':'#c08040'}}">{{ws.doneRate}}%</view>
+          <view class="stat-lbl">完成率</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num">{{ws.moodEmoji}}</view>
+          <view class="stat-lbl">平均心情</view>
+        </view>
+      </view>
+
+      <view wx:if="{{ws.blocks.length}}" class="block-section">
+        <view class="section-sub">卡点分析</view>
+        <view wx:for="{{ws.blocks}}" wx:key="reason" class="block-row">
+          <view class="block-lbl">{{item.reason}}</view>
+          <view class="block-bar-wrap"><view class="block-bar" style="width:{{item.pct}}%"></view></view>
+          <view class="block-cnt">{{item.count}}次</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 月目标对齐 -->
+    <view class="card" wx:if="{{monthGoals.length}}">
+      <view class="card-title" style="margin-bottom:16rpx">与月目标对齐</view>
+      <view wx:for="{{monthGoals}}" wx:key="id" class="align-row">
+        <view class="align-dot" style="background:{{item.aligned?'#7aaa7a':'#d4c4aa'}}"></view>
+        <view class="align-txt {{item.aligned?'':'dim'}}">{{item.goal}}</view>
+        <view class="align-status">{{item.aligned?'有推进':'未涉及'}}</view>
+      </view>
+    </view>
+
+    <!-- AI反馈 -->
+    <view class="card ai-card">
+      <view class="row-between">
+        <view class="card-title">✦ AI 周反馈</view>
+        <view class="claude-tag">Claude</view>
+      </view>
+      <button class="btn-pri" bindtap="onGenWeek" disabled="{{generating}}">
+        {{generating?'分析中……':(weekFb?'重新生成':'✨ 生成本周复盘')}}
+      </button>
+      <view class="ai-result" wx:if="{{weekFb}}">
+        <view class="ai-txt">{{weekFb}}</view>
+      </view>
+    </view>
+
+    <!-- 手写 -->
+    <view class="card">
+      <view class="card-title" style="margin-bottom:20rpx">我的感悟</view>
+      <view class="form-item">
+        <view class="label">本周最大收获</view>
+        <textarea class="input-area" placeholder="这周让我感到有价值的事……" value="{{weekWin}}" bindinput="onWinInput" auto-height/>
+      </view>
+      <view class="form-item">
+        <view class="label">下周要改变的一件事</view>
+        <textarea class="input-area" placeholder="下周如果能做得更好……" value="{{weekNext}}" bindinput="onNextInput" auto-height/>
+      </view>
+      <button class="btn-ghost-full" bindtap="onSaveWeek">保存感悟 ✓</button>
+    </view>
+  </block>
+
+  <!-- ── 月复盘 ── -->
+  <block wx:if="{{mode==='month'}}">
+    <view class="nav-row">
+      <view class="nav-btn" bindtap="onPrevMonth">‹</view>
+      <view class="nav-lbl">{{activeMonth}}</view>
+      <view class="nav-btn" bindtap="onNextMonth">›</view>
+    </view>
+
+    <view class="card">
+      <view class="stats-grid">
+        <view class="stat-box">
+          <view class="stat-num">{{ms.totalTasks}}</view>
+          <view class="stat-lbl">总任务</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num green">{{ms.doneRate}}%</view>
+          <view class="stat-lbl">完成率</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num">{{ms.goalDone}}/{{ms.goalTotal}}</view>
+          <view class="stat-lbl">目标完成</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-num">{{ms.moodEmoji}}</view>
+          <view class="stat-lbl">月均心情</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 四周概览 -->
+    <view class="card">
+      <view class="card-title" style="margin-bottom:16rpx">四周概览</view>
+      <view wx:for="{{weekOvr}}" wx:key="n" class="ovr-row">
+        <view class="ovr-lbl">W{{item.n}}</view>
+        <view class="ovr-bar-wrap"><view class="ovr-bar" style="width:{{item.pct}}%;background:{{item.pct>=70?'#7aaa7a':'#e8c060'}}"></view></view>
+        <view class="ovr-pct">{{item.pct}}%</view>
+      </view>
+    </view>
+
+    <view class="card ai-card">
+      <view class="row-between">
+        <view class="card-title">✦ AI 月度报告</view>
+        <view class="claude-tag">Claude</view>
+      </view>
+      <button class="btn-pri" bindtap="onGenMonth" disabled="{{generating}}">
+        {{generating?'生成中……':(monthFb?'重新生成':'✨ 生成月度报告')}}
+      </button>
+      <view class="ai-result" wx:if="{{monthFb}}">
+        <view class="ai-txt">{{monthFb}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="form-item">
+        <view class="label">本月总结</view>
+        <textarea class="input-area" style="min-height:160rpx" placeholder="回顾这个月，写下你想留住的……" value="{{monthNote}}" bindinput="onMonthNoteInput" auto-height/>
+      </view>
+      <button class="btn-ghost-full" bindtap="onSaveMonth">保存月总结 ✓</button>
+    </view>
+  </block>
+
+</view>

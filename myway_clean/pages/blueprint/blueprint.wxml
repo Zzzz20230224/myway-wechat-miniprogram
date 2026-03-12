@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="page-title">🗺 人生蓝图</view>
+  <view class="page-sub">把自己当国家来经营 · 每个年份都是一次迭代</view>
+
+  <!-- 时间轴 -->
+  <scroll-view scroll-x class="year-scroll">
+    <view class="year-tabs">
+      <view wx:for="{{years}}" wx:key="year"
+        class="year-tab {{activeYear===item.year?'active':''}}"
+        data-year="{{item.year}}" bindtap="onYearTap">
+        <view class="yt-num">{{item.year}}</view>
+        <view class="yt-dot {{item.hasData?'has-data':''}}"></view>
+      </view>
+      <view class="year-tab add-tab" bindtap="onShowAdd">
+        <view class="yt-num add-num">+</view>
+        <view class="yt-dot"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 添加年份 -->
+  <view class="dialog-mask" wx:if="{{showAdd}}" bindtap="onCancelAdd">
+    <view class="dialog" catchtap="none">
+      <view class="dialog-title">添加年份 / 里程碑</view>
+      <input class="input-box" placeholder="如：2030、35岁、下一个十年……" value="{{newYear}}" bindinput="onYearInput"/>
+      <view class="dialog-btns">
+        <button class="btn-ghost" bindtap="onCancelAdd">取消</button>
+        <button class="btn-pri" bindtap="onAddYear">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 年份内容 -->
+  <block wx:if="{{activeYear}}">
+    <!-- 愿景 -->
+    <view class="card">
+      <view class="year-hd">
+        <view class="year-big">{{activeYear}}</view>
+        <view class="year-age" wx:if="{{userAge}}">{{userAge}}岁</view>
+        <view class="del-year" wx:if="{{canDel}}" bindtap="onDelYear">删除</view>
+      </view>
+      <textarea class="input-area" placeholder="这一年/这个阶段，你希望成为什么样的人？在做什么？……" value="{{vision}}" bindinput="onVisionInput" auto-height style="margin-top:20rpx"/>
+      <button class="btn-ghost-full" bindtap="onSaveVision">保存愿景</button>
+    </view>
+
+    <!-- 部门 -->
+    <view class="section-lbl">部门规划</view>
+    <view class="dept-grid">
+      <view wx:for="{{depts}}" wx:key="key" class="dept-card" data-key="{{item.key}}" bindtap="onDeptTap">
+        <view class="dept-icon">{{item.icon}}</view>
+        <view class="dept-name">{{item.name}}</view>
+        <view class="dept-score" style="color:{{item.color}}">{{item.score?item.score+'/10':'—'}}</view>
+        <view class="dept-bar"><view class="dept-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view></view>
+      </view>
+    </view>
+
+    <!-- 部门编辑 -->
+    <view class="card dept-edit" wx:if="{{editDept}}">
+      <view class="edit-hd">
+        <view class="edit-icon">{{editDept.icon}}</view>
+        <view class="edit-name">{{editDept.name}}</view>
+        <view class="edit-close" bindtap="onCloseEdit">✕</view>
+      </view>
+      <view class="form-item">
+        <view class="label">评分 {{editScore}}/10</view>
+        <slider min="0" max="10" value="{{editScore}}" activeColor="{{editDept.color}}" backgroundColor="#e8ddd0" block-color="{{editDept.color}}" bindchange="onScore"/>
+      </view>
+      <view class="form-item">
+        <view class="label">{{activeYear}}年目标</view>
+        <textarea class="input-area" placeholder="这个阶段最重要的一件事……" value="{{editGoal}}" bindinput="onGoalInput" auto-height/>
+      </view>
+      <view class="form-item">
+        <view class="label">长期愿景</view>
+        <textarea class="input-area" placeholder="希望达到的状态……" value="{{editVision}}" bindinput="onEditVisionInput" auto-height/>
+      </view>
+      <button class="btn-pri" bindtap="onSaveDept">保存 ✓</button>
+    </view>
+
+    <!-- 关联月目标 -->
+    <view class="card" wx:if="{{linkedGoals.length}}">
+      <view class="card-title" style="margin-bottom:16rpx">关联月目标</view>
+      <view wx:for="{{linkedGoals}}" wx:key="id" class="linked-row">
+        <view class="linked-month">{{item.month}}</view>
+        <view class="linked-txt">{{item.goal}}</view>
+        <view class="linked-done" wx:if="{{item.done}}">✓</view>
+      </view>
+    </view>
+  </block>
+
+</view>
